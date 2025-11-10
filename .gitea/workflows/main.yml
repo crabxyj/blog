@@ -44,7 +44,7 @@ jobs:
           mv dist.tar.gz local
 
       - name: Deploy
-      - uses: String-Obj/ssh-scp-deploy@v1.0.9
+        uses: String-Obj/ssh-scp-deploy@v1.0.9
         with:
           local: './local'
           remote: '/volume2/docker/nginx/html'
