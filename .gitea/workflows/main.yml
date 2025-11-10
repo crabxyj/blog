@@ -38,20 +38,16 @@ jobs:
         run: pnpm run build
 
       - name: Deploy
-        uses: cross-the-world/ssh-scp-ssh-pipelines@latest
-        env:
-          WELCOME: "ssh scp ssh pipelines"
-          LASTSSH: "Doing something after copying"
+        uses: marcodallasanta/ssh-scp-deploy@v1.2.0
         with:
+          local: 'dist.tar.gz'
+          remote: '/docker/nginx/html/'
           host: ${{ secrets.USER_HOST }}
           user: ${{ secrets.USER_NAME }}
-          pass: ${{ secrets.USER_PASS }}
-          connect_timeout: 10s
-          first_ssh: |
+          password: ${{ secrets.USER_PASS }}
+          pre_upload: |
             tar -czvf dist.tar.gz dist
-          scp: |
-            'dist.tar.gz' => /docker/nginx/html/
-          last_ssh: |
+          post_upload: |
             cd /docker/nginx/html
             rm -rf dist/*
             tar -xzvf dist.tar.gz -C .
