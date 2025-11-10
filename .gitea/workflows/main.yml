@@ -24,7 +24,6 @@ jobs:
         with:
           node-version: '20'
           registry-url: 'https://repo.huaweicloud.com/repository/npm/'
-          cache: pnpm
       
       - name: Setup pnpm
         uses: https://gitea.150462.xyz:10001/pnpm/action-setup@v4
