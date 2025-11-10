@@ -53,4 +53,4 @@ jobs:
           scripts: |
             pwd
             echo "${{ secrets.USER_PASS }}" | sudo -S rm -rf dist/*
-            tar -xzvf dist.tar.gz -C .
+            echo "${{ secrets.USER_PASS }}" | sudo -S tar -xzvf dist.tar.gz -C .
