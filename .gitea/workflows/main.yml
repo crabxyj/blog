@@ -38,24 +38,26 @@ jobs:
         run: pnpm run build
 
       - name: tar
-        run: tar -czvf dist.tar.gz dist
+        run: |
+          tar -czvf dist.tar.gz dist
+          mkdir local
+          mv dist.tar.gz local
 
       - name: Deploy
-        uses: cross-the-world/ssh-scp-ssh-pipelines@latest
+      - uses: String-Obj/ssh-scp-deploy@v1.0.9
         with:
+          local: './local'
+          remote: '/volume2/docker/nginx/html'
           host: ${{ secrets.USER_HOST }}
-          user: ${{ secrets.USER_NAME }}
-          pass: ${{ secrets.USER_PASS }}
           port: 22
-          connect_timeout: 10s
-          first_ssh: |
+          user: ${{ secrets.USER_NAME }}
+          password: ${{ secrets.USER_PASS }}
+          pre_upload: |
             pwd
             ls /
             ls ~
             cd /volume2/docker/nginx/html
-          scp: |
-            'dist.tar.gz' => /volume2/docker/nginx/html
-          last_ssh: |
+          post_upload: |
             cd /volume2/docker/nginx/html
             rm -rf dist/*
             tar -xzvf ~/dist.tar.gz -C .
