@@ -37,17 +37,19 @@ jobs:
       - name: Build site
         run: pnpm run build
 
+      - name: tar
+        run: tar -czvf dist.tar.gz dist
+
       - name: Deploy
-        uses: marcodallasanta/ssh-scp-deploy@v1.2.0
+        uses: kostya-ten/ssh-server-deploy@v4
         with:
-          local: 'dist.tar.gz'
-          remote: '/docker/nginx/html/'
           host: ${{ secrets.USER_HOST }}
-          user: ${{ secrets.USER_NAME }}
+          port: 22
+          username: ${{ secrets.USER_NAME }}
           password: ${{ secrets.USER_PASS }}
-          pre_upload: |
-            tar -czvf dist.tar.gz dist
-          post_upload: |
+          scp_source: dist.tar.gz
+          scp_target: /docker/nginx/html/
+          after_script: |
             cd /docker/nginx/html
             rm -rf dist/*
             tar -xzvf dist.tar.gz -C .
