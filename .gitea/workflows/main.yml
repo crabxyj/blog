@@ -48,11 +48,7 @@ jobs:
           username: ${{ secrets.USER_NAME }}
           password: ${{ secrets.USER_PASS }}
           scp_source: dist.tar.gz
-          scp_target: ~/
-          before_script: |
-            pwd
-            ls /volume2/docker/nginx/html
-            ls /docker/nginx/html
+          scp_target: /volume2/docker/nginx/html
           after_script: |
             cd /volume2/docker/nginx/html
             rm -rf dist/*
