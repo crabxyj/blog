@@ -41,15 +41,20 @@ jobs:
         run: tar -czvf dist.tar.gz dist
 
       - name: Deploy
-        uses: https://gitea.150462.xyz:10001/kostya-ten/ssh-server-deploy@v4
+        uses: ilCollez/ssh-scp-deploy@v1.3.0
         with:
-          host: ${{ secrets.USER_HOST }}
-          port: 22
-          username: ${{ secrets.USER_NAME }}
-          password: ${{ secrets.USER_PASS }}
-          scp_source: dist.tar.gz
-          scp_target: ~/
-          after_script: |
-            cd /volume2/docker/nginx/html
-            rm -rf dist/*
-            tar -xzvf ~/dist.tar.gz -C .
+            host: ${{ secrets.USER_HOST }}
+            port: 22
+            username: ${{ secrets.USER_NAME }}
+            password: ${{ secrets.USER_PASS }}
+            files: |
+                dist.tar.gz
+            remote-path: ~/
+            before-upload: |
+                pwd
+                cd /volume2/docker/nginx/html
+                ls
+            after-upload: |
+                cd /volume2/docker/nginx/html
+                rm -rf dist/*
+                tar -xzvf ~/dist.tar.gz -C .
