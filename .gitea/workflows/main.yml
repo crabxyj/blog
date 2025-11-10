@@ -48,8 +48,8 @@ jobs:
           username: ${{ secrets.USER_NAME }}
           password: ${{ secrets.USER_PASS }}
           source: "dist.tar.gz"
-          destination: "/volume2/docker/nginx/html/dist.tar.gz"
-          workdir: "/volume2/docker/nginx/html"
+          destination: "/docker/nginx/html/dist.tar.gz"
+          workdir: "/docker/nginx/html"
           scripts: |
             pwd
             cd /volume2/docker/nginx/html
