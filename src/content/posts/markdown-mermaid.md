@@ -3,9 +3,9 @@ title: Markdown Mermaid
 published: 2023-10-01
 pinned: false
 description: A simple example of a Markdown blog post with Mermaid.
-tags: [Markdown, Blogging, Mermaid]
-category: Examples
-draft: false
+tags: [文章示例, 博客, Mermaid]
+category: 文章示例
+draft: true
 ---
 # Complete Guide to Markdown with Mermaid Diagrams
 

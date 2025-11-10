@@ -3,12 +3,12 @@ title: Markdown Tutorial
 published: 2025-01-20
 pinned: true
 description: A simple example of a Markdown blog post.
-tags: [Markdown, Blogging]
-category: Examples
+tags: [文章示例, 博客]
+category: 文章示例
 licenseName: "Unlicensed"
 author: emn178
 sourceLink: "https://github.com/emn178/markdown"
-draft: false
+draft: true
 ---
 
 # Markdown Tutorial

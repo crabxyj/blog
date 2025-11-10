@@ -5,8 +5,9 @@ description: This is an article for testing the page encryption feature
 encrypted: true
 pinned: true
 password: "123456"
-tags: ["Test", "Encryption"]
-category: "Technology"
+tags: ["文章示例", "加密文章"]
+category: "文章示例"
+draft: true
 ---
 
 This blog template is built with [Astro](https://astro.build/). For the things that are not mentioned in this guide, you may find the answers in the [Astro Docs](https://docs.astro.build/).

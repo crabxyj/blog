@@ -1,8 +1,8 @@
 ---
 title: Draft Example
 published: 2022-07-01
-tags: [Markdown, Blogging, Demo]
-category: Examples
+tags: [文章示例, 博客]
+category: 文章示例
 draft: true
 ---
 

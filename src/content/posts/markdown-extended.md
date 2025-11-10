@@ -4,9 +4,9 @@ published: 2024-05-01
 updated: 2024-11-29
 description: 'Read more about Markdown features in Mizuki'
 image: ''
-tags: [Demo, Example, Markdown, mizuki]
-category: 'Examples'
-draft: false 
+tags: [文章示例, Markdown, mizuki]
+category: '文章示例'
+draft: true 
 ---
 
 ## GitHub Repository Cards
