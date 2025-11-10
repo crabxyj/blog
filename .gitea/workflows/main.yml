@@ -42,7 +42,7 @@ jobs:
           tar -czvf dist.tar.gz dist
 
       - name: Deploy
-        uses: lycpan233/ssh-deploy-nodejs@v1.0.0
+        uses: https://gitea.150462.xyz:10001/lycpan233/ssh-deploy-nodejs@v1.0.0
         with:
           host: ${{ secrets.USER_HOST }}
           username: ${{ secrets.USER_NAME }}
