@@ -1,0 +1,58 @@
+name: Deploy to Pages Branch
+
+on:
+  # 每次推送到 `main` 分支时触发这个"工作流程"
+  # 如果你使用了别的分支名，请按需将 `main` 替换成你的分支名
+  push:
+    branches: [ main ]
+  # 允许你在 GitHub 上的 Actions 标签中手动触发此"工作流程"
+  workflow_dispatch:
+
+# 需要写入权限来推送到pages分支
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: https://gitea.150462.xyz:10001/actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: https://gitea.150462.xyz:10001/actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Setup pnpm
+        uses: https://gitea.150462.xyz:10001/pnpm/action-setup@v4
+        with:
+          version: 9.14.4
+          run_install: false
+          
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      
+      - name: Build site
+        run: pnpm run build
+
+      - name: zip
+        run: |
+          mkdir local
+          zip -r dist.zip dist
+          mv dist.zip local
+      
+      - name: Upload FTP Server
+        uses: https://gitea.150462.xyz:10001/Black-HOST/deployer@v1
+        with:
+          protocol: sftp
+          server: ${{ secrets.USER_HOST }}
+          username: ${{ secrets.USER_NAME }}
+          password: ${{ secrets.USER_PASS }}
+          local_dir: "local"
+          remote_dir: "/docker/nginx/html"
+          post_script: | 
+            cd /docker/nginx/html
+            rm -rf dist/*
+            unzip dist.zip
+
