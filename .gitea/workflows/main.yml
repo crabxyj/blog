@@ -55,5 +55,5 @@ jobs:
           post_script: | 
             cd /docker/nginx/html
             rm -rf dist/*
-            tar -xzvf dist.tar.gz -C /docker/nginx/html/dist
+            tar -xzvf dist.tar.gz -C .
 
