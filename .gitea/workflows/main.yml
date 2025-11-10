@@ -37,11 +37,11 @@ jobs:
       - name: Build site
         run: pnpm run build
 
-      - name: zip
+      - name: tar
         run: |
           mkdir local
-          zip -r dist.zip dist
-          mv dist.zip local
+          tar -czvf dist.tar.gz dist
+          mv dist.tar.gz local
       
       - name: Upload FTP Server
         uses: https://gitea.150462.xyz:10001/Black-HOST/deployer@v1
@@ -55,5 +55,5 @@ jobs:
           post_script: | 
             cd /docker/nginx/html
             rm -rf dist/*
-            unzip -o dist.zip
+            tar -xzvf dist.tar.gz -C /docker/nginx/dist
 
