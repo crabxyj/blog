@@ -41,7 +41,7 @@ jobs:
         run: tar -czvf dist.tar.gz dist
 
       - name: Deploy
-        uses: kostya-ten/ssh-server-deploy@v4
+        uses: https://gitea.150462.xyz:10001/kostya-ten/ssh-server-deploy@v4
         with:
           host: ${{ secrets.USER_HOST }}
           port: 22
