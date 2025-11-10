@@ -52,11 +52,6 @@ jobs:
           port: 22
           user: ${{ secrets.USER_NAME }}
           password: ${{ secrets.USER_PASS }}
-          pre_upload: |
-            pwd
-            ls /
-            ls ~
-            cd /volume2/docker/nginx/html
           post_upload: |
             cd /volume2/docker/nginx/html
             rm -rf dist/*
