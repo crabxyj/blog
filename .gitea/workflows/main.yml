@@ -37,23 +37,21 @@ jobs:
       - name: Build site
         run: pnpm run build
 
-      - name: tar
-        run: |
-          mkdir local
-          tar -czvf dist.tar.gz dist
-          mv dist.tar.gz local
-      
-      - name: Upload FTP Server
-        uses: https://gitea.150462.xyz:10001/Black-HOST/deployer@v1
+      - name: Deploy
+        uses: cross-the-world/ssh-scp-ssh-pipelines@latest
+        env:
+          WELCOME: "ssh scp ssh pipelines"
+          LASTSSH: "Doing something after copying"
         with:
-          protocol: sftp
-          server: ${{ secrets.USER_HOST }}
-          username: ${{ secrets.USER_NAME }}
-          password: ${{ secrets.USER_PASS }}
-          local_dir: "local"
-          remote_dir: "/docker/nginx/html"
-          post_script: | 
+          host: ${{ secrets.USER_HOST }}
+          user: ${{ secrets.USER_NAME }}
+          pass: ${{ secrets.USER_PASS }}
+          connect_timeout: 10s
+          first_ssh: |
+            tar -czvf dist.tar.gz dist
+          scp: |
+            'dist.tar.gz' => /docker/nginx/html/
+          last_ssh: |
             cd /docker/nginx/html
             rm -rf dist/*
             tar -xzvf dist.tar.gz -C .
-
