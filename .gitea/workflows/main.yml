@@ -52,5 +52,4 @@ jobs:
           workdir: "/docker/nginx/html"
           scripts: |
             pwd
-            cd /volume2/docker/nginx/html
             tar -xzvf dist.tar.gz -C .
