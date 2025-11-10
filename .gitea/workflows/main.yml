@@ -52,5 +52,5 @@ jobs:
           workdir: "/volume2/docker/nginx/html"
           scripts: |
             pwd
-            rm -rf dist/*
+            echo "${{ secrets.USER_PASS }}" | sudo -S rm -rf dist/*
             tar -xzvf dist.tar.gz -C .
