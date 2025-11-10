@@ -40,19 +40,17 @@ jobs:
       - name: tar
         run: |
           tar -czvf dist.tar.gz dist
-          mkdir local
-          mv dist.tar.gz local
 
       - name: Deploy
-        uses: String-Obj/ssh-scp-deploy@v1.0.9
+        uses: lycpan233/ssh-deploy-nodejs@v1.0.0
         with:
-          local: './local'
-          remote: '/volume2/docker/nginx/html'
           host: ${{ secrets.USER_HOST }}
-          port: 22
-          user: ${{ secrets.USER_NAME }}
+          username: ${{ secrets.USER_NAME }}
           password: ${{ secrets.USER_PASS }}
-          post_upload: |
+          source: "dist.tar.gz"
+          destination: "/volume2/docker/nginx/html/dist.tar.gz"
+          workdir: "/volume2/docker/nginx/html"
+          scripts: |
+            pwd
             cd /volume2/docker/nginx/html
-            rm -rf dist/*
-            tar -xzvf ~/dist.tar.gz -C .
+            tar -xzvf dist.tar.gz -C .
