@@ -8,9 +8,6 @@ tags:
   - 家庭媒体
 pinned: false
 draft: false
-image:
-  url: ./png-20251116095050098.png
-  alt: 文章封面
 ---
 
 > 兄弟们是不是经常遇到这种情况？辛辛苦苦收集的几百G漫画散落在硬盘各个角落，想在手机平板上看还得手动传输，跨设备同步更是噩梦。  
@@ -20,25 +17,19 @@ image:
 
 ![image](./png-20251116095050098.png)
 
-- Komga服务端：[gotson/komga: Media server for comics/mangas/BDs/magazines/eBooks with API and OPDS support (github.com)](https://github.com/gotson/komga)
-- BangumiKomga刮削器：[chu-shen/BangumiKomga: A Metadata Provider for Komga using Bangumi (github.com)](https://github.com/chu-shen/BangumiKomga)
-- ~~Tachiyomi安卓客户端：[Home | Tachiyomi](https://tachiyomi.org/)~~（被傻逼棒子版权炮干死了）
-- ~~Tachiyomi的Komga插件：[Extensions | Tachiyomi](https://tachiyomi.org/extensions/)~~（被傻逼棒子版权炮干死了）
-- Mihon安卓客户端：[https://github.com/mihonapp/mihon](https://github.com/mihonapp/mihon) （Tachiyomi后继者）
-- Mihon的Komga插件：通过在Mihon里添加[keiyoushi插件库](https://github.com/keiyoushi/extensions)下载
-
 ### 官方演示网站
 
 在部署前，您可能想了解一下软件功能和界面，那么您可以访问官方演示网站： [https://demo.komga.org](https://link.zhihu.com/?target=https%3A//demo.komga.org)
 
 您可以使用以下凭据登录：
 
-- 登录名：demo@komga.org
-- 密码：komga-demo
+- 登录名：`demo@komga.org`
+- 密码：`komga-demo`
 
 ## 准备工作
 
 1. 安装好Docker的Linux服务器/NAS（群晖/威联通通用）
+2. Oauth2：如果有的话，一般个人，家庭使用不建议配置
 
 ## docker-compose
 
@@ -61,28 +52,60 @@ services:
 
 ## 实战操作演示
 
-**第一次登录创建用户**
-并将语言选择为**简体中文**，也可以在
+### 漫画准备
 
+**不支持文件夹下直接放置图片**
+
+```text
+comic/
+├── xxx库/
+├── xxx库/
+│   ├── 单行本目录/
+│   ├── xxx系列/ 
+│   │   ├── xxx.zip
+│   │   ├── xxx.pdf
+│   │   ├── xxx.epub
+│   │   ├── xxx.cbr
+│   │   └── xxx.cbz
+│   └── xxx系列/
+└── xxx库/
+```
+
+### 第一次登录创建用户
+
+并将语言选择为**简体中文**，也可以在登录后修改
 
 ![image](./png-20251116101716068.png)
 
+### 创建库
 
-## 注意事项
+- 点击侧边栏 _库_ 旁的 _+_ 图标
+- 点击 浏览 按钮并选择一个包含图书的根文件夹，挂载目录 /comic 下的
 
-## 参考链接
+![image](./png-20251116102335795.png)  
+一般使用勾选**每次扫描后自动清理垃圾**，**扫描文件类型**全选，其余一般默认即可  
+![image](./png-20251116102517524.png)
 
-目录结构
+### 单行本目录
 
-- xxx库
+Komga 要求每个系列都必须在硬盘上有自己的目录。对于 _单行本漫画_ 这显得相当麻烦，因为每一本书都需要放置在专属的目录中。 可配置某一路径为单行本图书，不必创建目录。
 
-	- xxx漫画
+> 如果不明白此配置含义，留空即可。
 
-		- 第一话.zip  # 不支持文件夹下直接放置图片
-		- 第二话.zip
+具体展示情况：单行本目录每一本书籍被认为是一个系列（只有一节）
+
+## 浏览访问
+
+- PC端：http://localhost:10006 ，注意替换为服务器IP或域名
+- ~~Tachiyomi安卓客户端：[Home | Tachiyomi](https://tachiyomi.org/)~~（被傻逼棒子版权炮干死了）
+- ~~Tachiyomi的Komga插件：[Extensions | Tachiyomi](https://tachiyomi.org/extensions/)~~（被傻逼棒子版权炮干死了）
+- Mihon安卓客户端：[https://github.com/mihonapp/mihon](https://github.com/mihonapp/mihon) （Tachiyomi后继者）
+- Mihon的Komga插件：通过在Mihon里添加[keiyoushi插件库](https://github.com/keiyoushi/extensions)下载
 
 ## 参考地址
 
-> [Komga](https://komga.org/docs/introduction)  
-> [Komga私人漫画库搭建和信息刮削简明教程 – 白磷茶室](https://hakur.in/747/)  
-> [https://zhuanlan.zhihu.com/p/19969542158/](https://zhuanlan.zhihu.com/p/19969542158/)  
+> Komga服务端：[gotson/komga: Media server for comics/mangas/BDs/magazines/eBooks with API and OPDS support (github.com)](https://github.com/gotson/komga)  
+> BangumiKomga刮削器：[chu-shen/BangumiKomga: A Metadata Provider for Komga using Bangumi (github.com)](https://github.com/chu-shen/BangumiKomga)  
+> 官方文档：[Komga](https://komga.org/docs/introduction)  
+> 其他：[Komga私人漫画库搭建和信息刮削简明教程 – 白磷茶室](https://hakur.in/747/)  
+> 其他：[https://zhuanlan.zhihu.com/p/19969542158/](https://zhuanlan.zhihu.com/p/19969542158/)
