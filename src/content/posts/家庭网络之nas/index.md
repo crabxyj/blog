@@ -41,11 +41,14 @@ draft: false
 
 ## 文件服务
 
-OpenList：挂载WebDav服务  
-windows：
+OpenList
+- 挂载WebDav服务  
+
+windows
 - 自带网络驱动挂载
 - RaiDrive挂载  
-手机端：
+
+手机端
 - FloderSync
 - RCX
 - ES文件管理器等工具
