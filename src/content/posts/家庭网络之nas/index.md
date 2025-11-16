@@ -63,7 +63,7 @@ windows
 
 4. 电子书库：BookBrowser 和 TaleBook
 
-5. 漫画库：LANraragi、<a href="/posts/家庭网络之Komga/">Komga</a>
+5. 漫画库：LANraragi、<a href="/posts/家庭网络之komga/">Komga</a>
 
 6. 导航页工具：heimdall、sun-panel、homepage
 
@@ -75,7 +75,7 @@ windows
 
 10. 下载工具：qBittorrent、Transmission、Aria2、绿联下载中心
 
-11. 流媒体工具：Plex、<a href="/posts/家庭网络之Emby/">Emby</a>、Jellyfin、绿联影视中心
+11. 流媒体工具：Plex、<a href="/posts/家庭网络之emby/">Emby</a>、Jellyfin、绿联影视中心
 
 12. 网盘：绿联网盘工具、OpenList
 
