@@ -9,6 +9,7 @@ tags:
 pinned: false
 draft: false
 ---
+
 > 通过公网访问家庭内设备，应用
 
 ## 写在前面
@@ -18,35 +19,37 @@ draft: false
 ## 准备工作
 
 需要准备一个域名：[域名申请](/posts/域名申请/)
-- 没有也是可以访问，但配置会更麻烦，应用面更狭窄，许多功能需要域名才能实现。
+- 没有也是可以访问，但配置会更麻烦，应用面更狭窄，许多功能需要域名才能实现。  
 需要准备一个路由器
 - 如果光猫有路由功能，也可以省略。
 
 ## 公网IP
+
 在国内，不管是移动，电信还是联通，找上门安装宽带师傅进行申请。ipv4不好说，但ipv6是肯定有的。
 
-1. 拨号设备
+1. 拨号设备  
 	申请之后，需要注意一件事，你是怎么拨号的
 	- 光猫拨号：那公网ip对应的就是光猫
 	- 光猫桥接，路由器拨号：那公网ip就是路由器
 2. 路由转发
 	- 光猫：基本需要找师傅要超管账号密码（密码是临时的有时间限制），页面访问类似192.168.1.1（光猫背后基本有写），登录后找找看路由转发之类的，进行配置，找不到的话找师傅进行操作，示例：移动光猫
 		- 账号：CMCCAdmin
-		- 密码：CMCCAdminV7Xk8Y!8  有时效的
-		- 配置开启Upnp，配置NAT，转发（外部端口就是指公网ipv4的端口）
+		- 密码：CMCCAdminV7Xk8Y!8 有时效的
+		- 配置开启Upnp，配置NAT，转发（外部端口就是指公网ipv4的端口）  
 		![image](./光猫设置.png)
 	- 路由：页面配置，网上教程非常多，也可以咨询路由器官方客服
 
 ## 内网穿透 FRP
 
-> [内网穿透大横评！一次性测评7个Frp！樱花？星空？Open？乐青？花生壳？...\_哔哩哔哩\_bilibili](https://www.bilibili.com/video/BV1JV4y1r7ux)
+> [内网穿透大横评！一次性测评7个Frp！樱花？星空？Open？乐青？花生壳？...\_哔哩哔哩\_bilibili](https://www.bilibili.com/video/BV1JV4y1r7ux)  
 > [GitHub - stilleshan/frpc: 基于原版 frp 内网穿透客户端 frpc 的一键安装卸载脚本和 docker 镜像.支持群晖NAS,Linux 服务器和 docker 等多种环境安装部署.](https://github.com/stilleshan/frpc)
+
 ### Sakura
 
-> 官方地址：[https://www.natfrp.com/tunnel/](https://www.natfrp.com/tunnel/)
+> 官方地址：[https://www.natfrp.com/tunnel/](https://www.natfrp.com/tunnel/)  
 > 教程：[SakuraFrp樱花内网穿透，让你的网站暴露在互联网\_哔哩哔哩\_bilibili](https://www.bilibili.com/video/BV1KF411m7Z7)
 
-适合新手
+适合新手  
 有出现付费节点卡掉线的情况
 - 带宽：10Mpbs
 - 流量：5G，每日签到会有送
@@ -54,9 +57,10 @@ draft: false
 - 需要实名认证
 - http隧道：需要已备案域名
 - 有官方提供的客户端，操作简单
+
 ### frp0
 
-> 官方地址： [https://frp0.top/client/dashboard](https://frp0.top/client/dashboard)
+> 官方地址： [https://frp0.top/client/dashboard](https://frp0.top/client/dashboard)  
 > 教程：[零点FRP官方的个人空间-零点FRP官方个人主页-哔哩哔哩视频](https://space.bilibili.com/453978440)
 
  新出的，不是很靠谱，问题挺多
@@ -64,6 +68,7 @@ draft: false
  - 实名认证
  - ￥9.9 一年特惠线路：不支持http/https
  - 提供免费二级域名
+
 ### LoCyanFrp
 
 > 官方地址：[https://www.locyanfrp.cn/](https://www.locyanfrp.cn/)
@@ -94,10 +99,10 @@ draft: false
 
 ### 节点小宝
 
-> 官方地址：[节点小宝](https://yc.iepose.com/jdxb_console/services)
+> 官方地址：[节点小宝](https://yc.iepose.com/jdxb_console/services)  
 > 参考：[NAS用户：逗笑我了，5GB流量的节点小宝可以干啥？](https://baijiahao.baidu.com/s?id=1832829976497173451)
 
-备份相册，看emby**免流量** 需要开vpn
+备份相册，看emby**免流量** 需要开vpn  
 缺点每次退出登录后vpn端口都在变，只能用网页的方便点
 
 ### 贝锐花生壳
@@ -107,14 +112,15 @@ draft: false
 除了贵，没啥明显缺点
 
 ## P2P
-直接打洞
+
+直接打洞  
 EasyTier 等
 
 ## 自建服务器
-ECS等云服务器
+
+ECS等云服务器  
 自建ftp server / nps server，中转nat打洞等
 
 ## 注意事项
 
 建议走两种方案：主公网IP，备用nas UGREENlink
-
