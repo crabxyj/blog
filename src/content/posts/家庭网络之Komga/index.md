@@ -96,9 +96,14 @@ Komga 要求每个系列都必须在硬盘上有自己的目录。对于 _单�
 
 ## 浏览访问
 
-- PC端：http://localhost:10006 ，注意替换为服务器IP或域名
+PC端：
+- http://localhost:10006 ，注意替换为服务器IP或域名
+
+Tachiyomi：
 - ~~Tachiyomi安卓客户端：[Home | Tachiyomi](https://tachiyomi.org/)~~（被傻逼棒子版权炮干死了）
 - ~~Tachiyomi的Komga插件：[Extensions | Tachiyomi](https://tachiyomi.org/extensions/)~~（被傻逼棒子版权炮干死了）
+
+Mihon：<a href="/posts/家庭网络之mihon/">家庭网络之Mihon</a>
 - Mihon安卓客户端：[https://github.com/mihonapp/mihon](https://github.com/mihonapp/mihon) （Tachiyomi后继者）
 - Mihon的Komga插件：通过在Mihon里添加[keiyoushi插件库](https://github.com/keiyoushi/extensions)下载
 
@@ -107,5 +112,6 @@ Komga 要求每个系列都必须在硬盘上有自己的目录。对于 _单�
 > Komga服务端：[gotson/komga: Media server for comics/mangas/BDs/magazines/eBooks with API and OPDS support (github.com)](https://github.com/gotson/komga)  
 > BangumiKomga刮削器：[chu-shen/BangumiKomga: A Metadata Provider for Komga using Bangumi (github.com)](https://github.com/chu-shen/BangumiKomga)  
 > 官方文档：[Komga](https://komga.org/docs/introduction)  
+> 其他：[# 漫画小说—刮削海报墙，见过吗？绿联NAS部署二次元刮削神器](https://post.smzdm.com/p/adz53x5p/)  
 > 其他：[Komga私人漫画库搭建和信息刮削简明教程 – 白磷茶室](https://hakur.in/747/)  
 > 其他：[https://zhuanlan.zhihu.com/p/19969542158/](https://zhuanlan.zhihu.com/p/19969542158/)
