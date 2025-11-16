@@ -63,7 +63,7 @@ windows
 
 4. 电子书库：BookBrowser 和 TaleBook
 
-5. 漫画库：LANraragi、<a href="/posts/家庭网络之komga/">Komga</a>
+5. 漫画库：<a href="/posts/家庭网络之lanraragi/">LANraragi</a>、<a href="/posts/家庭网络之komga/">Komga</a>、Kavita、Calibre
 
 6. 导航页工具：heimdall、sun-panel、homepage
 
