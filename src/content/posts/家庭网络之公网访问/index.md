@@ -18,7 +18,7 @@ draft: false
 
 ## 准备工作
 
-需要准备一个域名：[域名申请](/posts/域名申请/)
+需要准备一个域名：<a href="/posts/域名申请/">域名申请</a>
 - 没有也是可以访问，但配置会更麻烦，应用面更狭窄，许多功能需要域名才能实现。  
 需要准备一个路由器
 - 如果光猫有路由功能，也可以省略。
@@ -41,8 +41,11 @@ draft: false
 
 ## 内网穿透 FRP
 
+参考链接
+
 > [内网穿透大横评！一次性测评7个Frp！樱花？星空？Open？乐青？花生壳？...\_哔哩哔哩\_bilibili](https://www.bilibili.com/video/BV1JV4y1r7ux)  
-> [GitHub - stilleshan/frpc: 基于原版 frp 内网穿透客户端 frpc 的一键安装卸载脚本和 docker 镜像.支持群晖NAS,Linux 服务器和 docker 等多种环境安装部署.](https://github.com/stilleshan/frpc)
+> [GitHub - stilleshan/frpc: 基于原版 frp 内网穿透客户端 frpc 的一键安装卸载脚本和 docker 镜像.支持群晖NAS,Linux 服务器和 docker 等多种环境安装部署.](https://github.com/stilleshan/frpc)  
+> [远程访问NAS必备！比官方更好用的内网穿透方案](https://www.51cto.com/article/822952.html)
 
 ### Sakura
 
