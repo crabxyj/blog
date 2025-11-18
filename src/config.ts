@@ -223,6 +223,12 @@ export const navBarConfig: NavBarConfig = {
 				// },
 			],
 		},
+		{
+			name: "网盘",
+			url: "https://pan.baidu.com/s/1MvkiGaB0arpJtVDZJQZZlQ?pwd=ag62",
+			external: true,
+			icon: "material-symbols:cloud-download-outline",
+		},
 		LinkPreset.Friends,
 		{
 			name: "关于",
