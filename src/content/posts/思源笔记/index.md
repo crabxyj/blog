@@ -8,10 +8,8 @@ tags:
 published: 2025-11-18
 pinned: false
 draft: false
-image: ./png-20251117161601067.png
+image: ./png-20251117125758365.png
 ---
-
-![image](./png-20251117125758365.png)
 
 > 由于语雀平台限制，不少功能需要付费才能使用，进而转向可自建，添加第三方插件的思源笔记平台
 
